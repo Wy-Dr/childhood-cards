@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>童年影响自测 · 15张卡片认识自己</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ========== 屏幕1：开始页 ========== -->
+  <div class="screen active" id="screen-intro">
+    <div class="intro-content">
+      <div class="intro-illustration">
+        <div class="intro-icon">🪷</div>
+      </div>
+      <h1 class="intro-title">童年影响自测卡片</h1>
+      <p class="intro-subtitle">15 张卡片 · 5 种互动方式<br>与小时候的自己，安静地待一会儿</p>
+      <div class="intro-meta">
+        <span>⏱ 约 4 分钟</span>
+        <span>🃏 15 张卡片</span>
+      </div>
+      <button class="btn-start" onclick="app.start()">开始翻阅</button>
+      <p class="intro-note">所有内容基于个人成长经历设计<br>不是心理测评，只是一次自我觉察的邀请</p>
+    </div>
+  </div>
+
+  <!-- ========== 屏幕2：卡片页 ========== -->
+  <div class="screen" id="screen-cards">
+    <div class="card-header">
+      <div class="progress-wrap">
+        <div class="progress-bar" id="progress-bar"></div>
+      </div>
+      <div class="card-counter" id="card-counter">1 / 15</div>
+    </div>
+
+    <div class="card-stage" id="card-stage">
+      <!-- 由 JS 动态渲染不同卡片类型 -->
+    </div>
+
+    <div class="options-area" id="options-area">
+      <!-- dynamically filled -->
+    </div>
+  </div>
+
+  <!-- ========== 屏幕3：结果页（免费版） ========== -->
+  <div class="screen" id="screen-result-free">
+    <div class="result-content">
+      <div class="result-emoji" id="result-emoji"></div>
+      <div class="result-badge">你的童年影响类型</div>
+      <h2 class="result-type-name" id="result-type-name"></h2>
+      <p class="result-subtitle" id="result-subtitle"></p>
+      <div class="result-divider"></div>
+      <p class="result-free-text" id="result-free-text"></p>
+
+      <div class="paywall-card" id="paywall-card">
+        <div class="paywall-header">
+          <span class="paywall-icon">🔒</span>
+          <span>完整报告</span>
+        </div>
+        <ul class="paywall-features">
+          <li>📖 深度分析与解读</li>
+          <li>📚 5 本推荐书单</li>
+          <li>🎬 3 部推荐影单</li>
+          <li>🌱 下一步行动指南</li>
+        </ul>
+        <div class="paywall-price">
+          <span class="price-symbol">¥</span>
+          <span class="price-amount">9.9</span>
+        </div>
+        <button class="btn-unlock" id="btn-unlock" onclick="app.showPaywall()">解锁完整报告</button>
+        <p class="paywall-note">已有 <span id="unlock-count">326</span> 人解锁</p>
+      </div>
+
+      <button class="btn-retake" onclick="app.retake()">再测一次</button>
+    </div>
+  </div>
+
+  <!-- ========== 屏幕4：付费弹窗 ========== -->
+  <div class="overlay" id="overlay-paywall">
+    <div class="modal">
+      <button class="modal-close" onclick="app.closePaywall()">✕</button>
+      <div class="modal-emoji">💛</div>
+      <h3>解锁完整报告</h3>
+      <p class="modal-desc">深度分析 · 书单影单 · 行动指南<br>一份为你定制的自我疗愈地图</p>
+      <div class="modal-price">¥9.9</div>
+
+      <!-- 支付方式——替换为你的收款码 -->
+      <div class="payment-section">
+        <p class="payment-hint">👇 扫码支付后，发送截图到小红书私信获取解锁码</p>
+        <div class="qr-placeholder" id="qr-placeholder">
+          <div class="qr-box">
+            <span class="qr-label">你的收款码</span>
+            <span class="qr-sub">微信 / 支付宝</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="unlock-code-area">
+        <label class="unlock-label">🔑 输入解锁码</label>
+        <div class="unlock-input-row">
+          <input type="text" class="unlock-input" id="unlock-input" placeholder="6位解锁码" maxlength="6">
+          <button class="btn-submit-unlock" onclick="app.submitUnlockCode()">确认</button>
+        </div>
+        <p class="unlock-error" id="unlock-error"></p>
+      </div>
+
+      <!-- 开发阶段：直接解锁 -->
+      <div class="dev-unlock">
+        <button class="btn-dev-unlock" onclick="app.devUnlock()">[ 开发模式：直接查看完整报告 ]</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== 屏幕5：完整报告页（付费后） ========== -->
+  <div class="screen" id="screen-result-paid">
+    <div class="report-scroll">
+      <div class="report-hero">
+        <div class="result-emoji large" id="paid-emoji"></div>
+        <h2 class="result-type-name" id="paid-type-name"></h2>
+        <p class="result-subtitle" id="paid-subtitle"></p>
+      </div>
+
+      <div class="report-section" id="paid-analysis">
+        <!-- dynamically filled -->
+      </div>
+
+      <div class="report-section" id="paid-books">
+        <!-- dynamically filled -->
+      </div>
+
+      <div class="report-section" id="paid-movies">
+        <!-- dynamically filled -->
+      </div>
+
+      <div class="report-section" id="paid-actions">
+        <!-- dynamically filled -->
+      </div>
+
+      <div class="report-footer">
+        <p>这份报告不是诊断，只是一面镜子。</p>
+        <p>你不需要"修复"自己，你只需要看见自己。</p>
+        <p class="report-sign">— 大妞在长大</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
